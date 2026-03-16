@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TryPeps — Peptides for Humans</title>
+
+<!-- SEO -->
+<meta name="description" content="Evidence-based peptide protocols prescribed by licensed physicians and compounded at PCAB accredited pharmacies to standards appropriate for human clinical use — not research-grade lab materials.">
+<meta name="keywords" content="peptide therapy, semaglutide, BPC-157, sermorelin, telehealth, compounding pharmacy, physician prescribed peptides">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://trypeps.com/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://trypeps.com/">
+<meta property="og:title" content="TryPeps — Peptides for Humans">
+<meta property="og:description" content="Physician-prescribed peptide therapy. Compounded at PCAB accredited pharmacies to human clinical standards — not research-grade lab materials.">
+<meta property="og:site_name" content="TryPeps">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://trypeps.com/">
+<meta name="twitter:title" content="TryPeps — Peptides for Humans">
+<meta name="twitter:description" content="Physician-prescribed peptide therapy. Compounded at PCAB accredited pharmacies to human clinical standards.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --obsidian: #0a0a0f;
+    --navy: #0e1220;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f5e6b8;
+    --cream: #f0ead8;
+    --silver: #9ca3b0;
+    --white: #faf9f7;
+    --glass: rgba(201,168,76,0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--obsidian);
+    color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 28px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+  }
+
+  .nav-logo span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 48px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--silver);
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 28px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold);
+    color: var(--obsidian);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 160px 60px 100px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 36px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 6vw, 88px);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    margin-bottom: 32px;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-subhead {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--silver);
+    max-width: 420px;
+    margin-bottom: 56px;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--obsidian);
+    border: none;
+    padding: 18px 48px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--cream);
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: color 0.3s;
+  }
+
+  .btn-ghost:hover { color: var(--gold-light); }
+
+  .btn-ghost::after {
+    content: '→';
+    font-size: 14px;
+    transition: transform 0.3s;
+  }
+
+  .btn-ghost:hover::after { transform: translateX(4px); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-visual {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 80% at 60% 40%, rgba(201,168,76,0.12) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 60% at 80% 70%, rgba(14,18,32,0.9) 0%, transparent 100%),
+      linear-gradient(135deg, #0e1a2e 0%, #0a1118 50%, #050810 100%);
+  }
+
+  .molecule-svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 380px;
+    height: 380px;
+    opacity: 0.7;
+    animation: rotate-slow 40s linear infinite;
+  }
+
+  @keyframes rotate-slow {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  .hero-stat-strip {
+    position: absolute;
+    bottom: 60px;
+    left: 0; right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    padding: 0 60px;
+  }
+
+  .hero-stat {
+    text-align: center;
+    position: relative;
+  }
+
+  .hero-stat::after {
+    content: '';
+    position: absolute;
+    right: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 30px;
+    width: 1px;
+    background: rgba(201,168,76,0.2);
+  }
+
+  .hero-stat:last-child::after { display: none; }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--gold-light);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 8px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--silver);
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding: 18px 0;
+    background: rgba(201,168,76,0.03);
+    overflow: hidden;
+  }
+
+  .marquee-track {
+    display: flex;
+    animation: marquee 30s linear infinite;
+    white-space: nowrap;
+  }
+
+  .marquee-item {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 0 50px;
+    opacity: 0.7;
+  }
+
+  .marquee-dot {
+    color: var(--gold);
+    opacity: 0.3;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* HOW IT WORKS */
+  .process-section {
+    padding: 160px 60px;
+    position: relative;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 100px;
+  }
+
+  .section-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-eyebrow::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 58px);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.1;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .section-desc {
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--silver);
+    max-width: 300px;
+    text-align: right;
+    letter-spacing: 0.03em;
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .process-step {
+    background: var(--obsidian);
+    padding: 52px 40px;
+    position: relative;
+    transition: background 0.4s;
+    cursor: default;
+  }
+
+  .process-step:hover {
+    background: rgba(201,168,76,0.04);
+  }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 300;
+    color: rgba(201,168,76,0.1);
+    line-height: 1;
+    margin-bottom: 28px;
+    transition: color 0.4s;
+  }
+
+  .process-step:hover .step-num {
+    color: rgba(201,168,76,0.25);
+  }
+
+  .step-icon {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 20px;
+    color: var(--gold);
+  }
+
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 14px;
+    letter-spacing: 0.02em;
+  }
+
+  .step-text {
+    font-size: 11px;
+    line-height: 1.8;
+    color: var(--silver);
+    letter-spacing: 0.02em;
+  }
+
+  .step-arrow {
+    position: absolute;
+    top: 50%;
+    right: -1px;
+    width: 24px;
+    height: 24px;
+    background: var(--obsidian);
+    border: 1px solid rgba(201,168,76,0.2);
+    transform: translateY(-50%) rotate(45deg);
+    z-index: 2;
+  }
+
+  .process-step:last-child .step-arrow { display: none; }
+
+  /* PEPTIDES */
+  .peptides-section {
+    padding: 0 60px 160px;
+  }
+
+  .peptides-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(201,168,76,0.08);
+  }
+
+  .peptide-card {
+    background: var(--navy);
+    padding: 52px 44px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    border: 1px solid rgba(201,168,76,0.0);
+  }
+
+  .peptide-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+
+  .peptide-card:hover::before { transform: scaleX(1); }
+
+  .peptide-card:hover {
+    background: rgba(14,18,32,0.9);
+  }
+
+  .peptide-tag {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-size: 8px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    margin-bottom: 28px;
+  }
+
+  .peptide-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+
+  .peptide-formula {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--gold-light);
+    opacity: 0.6;
+    margin-bottom: 24px;
+    letter-spacing: 0.05em;
+  }
+
+  .peptide-desc {
+    font-size: 11px;
+    line-height: 1.9;
+    color: var(--silver);
+    margin-bottom: 36px;
+    letter-spacing: 0.02em;
+  }
+
+  .peptide-benefits {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+
+  .peptide-benefits li {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .peptide-benefits li::before {
+    content: '';
+    width: 16px;
+    height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .peptide-link {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: gap 0.3s;
+  }
+
+  .peptide-link:hover { gap: 16px; }
+
+  /* TRUST */
+  .trust-section {
+    background: var(--navy);
+    padding: 120px 60px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .trust-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .trust-content .section-title {
+    margin-bottom: 32px;
+  }
+
+  .trust-content .section-desc {
+    text-align: left;
+    max-width: 480px;
+    margin-bottom: 52px;
+    font-size: 13px;
+  }
+
+  .trust-badges {
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+
+  .trust-badge {
+    padding: 20px 36px;
+    border: 1px solid rgba(201,168,76,0.15);
+    margin: -1px 0 0 -1px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .badge-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .badge-text {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream);
+    font-weight: 400;
+  }
+
+  .trust-visual {
+    position: relative;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .trust-circle {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.15);
+    position: absolute;
+    animation: pulse-ring 4s ease-in-out infinite;
+  }
+
+  .trust-circle:nth-child(2) {
+    width: 240px;
+    height: 240px;
+    border-color: rgba(201,168,76,0.25);
+    animation-delay: -1s;
+  }
+
+  .trust-circle:nth-child(3) {
+    width: 160px;
+    height: 160px;
+    border-color: rgba(201,168,76,0.4);
+    animation-delay: -2s;
+  }
+
+  @keyframes pulse-ring {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.03); opacity: 1; }
+  }
+
+  .trust-center {
+    width: 80px;
+    height: 80px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .trust-center svg {
+    width: 32px;
+    height: 32px;
+    color: var(--gold);
+  }
+
+  /* TESTIMONIAL */
+  .testimonial-section {
+    padding: 140px 60px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .testimonial-label {
+    padding-top: 12px;
+  }
+
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(24px, 3vw, 42px);
+    font-weight: 300;
+    line-height: 1.35;
+    color: var(--white);
+    margin-bottom: 48px;
+    letter-spacing: 0.01em;
+  }
+
+  .testimonial-quote::before {
+    content: '"';
+    font-size: 120px;
+    line-height: 0;
+    vertical-align: -50px;
+    color: var(--gold);
+    opacity: 0.3;
+    font-family: 'Cormorant Garamond', serif;
+    margin-right: -20px;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .author-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.3);
+    background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(201,168,76,0.05));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--gold-light);
+  }
+
+  .author-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--cream);
+    letter-spacing: 0.08em;
+  }
+
+  .author-title {
+    font-size: 10px;
+    color: var(--silver);
+    letter-spacing: 0.1em;
+    margin-top: 3px;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, transparent 50%);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 140px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: 'TRYPEPS';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 280px;
+    font-weight: 300;
+    color: rgba(201,168,76,0.02);
+    white-space: nowrap;
+    letter-spacing: 0.2em;
+  }
+
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 5vw, 72px);
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cta-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .cta-sub {
+    font-size: 12px;
+    color: var(--silver);
+    letter-spacing: 0.08em;
+    margin-bottom: 52px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cta-disclaimer {
+    margin-top: 32px;
+    font-size: 9px;
+    color: rgba(156,163,176,0.5);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 52px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--navy);
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--silver);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: rgba(156,163,176,0.4);
+  }
+
+  /* Animations on load */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 0.9s ease forwards;
+  }
+
+  .fade-up:nth-child(1) { animation-delay: 0.1s; }
+  .fade-up:nth-child(2) { animation-delay: 0.25s; }
+  .fade-up:nth-child(3) { animation-delay: 0.4s; }
+  .fade-up:nth-child(4) { animation-delay: 0.55s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Try<span>Peps</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Therapies</a></li>
+    <li><a href="#">Process</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <button class="nav-cta">Start Assessment</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow fade-up">Physician-Prescribed · Compounded · Delivered</div>
+    <h1 class="hero-headline fade-up">
+      Peptides for<br><em>humans</em>,<br>not lab rats.
+    </h1>
+    <p class="hero-subhead fade-up">
+      Evidence-based peptide protocols prescribed by licensed physicians and compounded at PCAB accredited pharmacies to standards appropriate for human clinical use — not research-grade lab materials.
+    </p>
+    <div class="hero-actions fade-up">
+      <button class="btn-primary">Begin Your Assessment</button>
+      <button class="btn-ghost">View Therapies</button>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual"></div>
+    <!-- Animated molecule SVG -->
+    <svg class="molecule-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="140" stroke="rgba(201,168,76,0.12)" stroke-width="1"/>
+      <circle cx="200" cy="200" r="100" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+      <circle cx="200" cy="200" r="60" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+
+      <!-- Orbital arms -->
+      <line x1="200" y1="60" x2="200" y2="340" stroke="rgba(201,168,76,0.08)" stroke-width="1"/>
+      <line x1="60" y1="200" x2="340" y2="200" stroke="rgba(201,168,76,0.08)" stroke-width="1"/>
+      <line x1="101" y1="101" x2="299" y2="299" stroke="rgba(201,168,76,0.08)" stroke-width="1"/>
+      <line x1="299" y1="101" x2="101" y2="299" stroke="rgba(201,168,76,0.08)" stroke-width="1"/>
+
+      <!-- Nodes -->
+      <circle cx="200" cy="60" r="5" fill="rgba(201,168,76,0.6)"/>
+      <circle cx="200" cy="340" r="5" fill="rgba(201,168,76,0.6)"/>
+      <circle cx="60" cy="200" r="5" fill="rgba(201,168,76,0.6)"/>
+      <circle cx="340" cy="200" r="5" fill="rgba(201,168,76,0.6)"/>
+      <circle cx="101" cy="101" r="4" fill="rgba(201,168,76,0.4)"/>
+      <circle cx="299" cy="101" r="4" fill="rgba(201,168,76,0.4)"/>
+      <circle cx="101" cy="299" r="4" fill="rgba(201,168,76,0.4)"/>
+      <circle cx="299" cy="299" r="4" fill="rgba(201,168,76,0.4)"/>
+
+      <!-- Center -->
+      <circle cx="200" cy="200" r="20" fill="rgba(201,168,76,0.15)" stroke="rgba(201,168,76,0.5)" stroke-width="1"/>
+      <circle cx="200" cy="200" r="8" fill="rgba(201,168,76,0.5)"/>
+
+      <!-- Orbiting dot -->
+      <circle r="5" fill="#c9a84c">
+        <animateMotion dur="6s" repeatCount="indefinite">
+          <mpath href="#orbit1"/>
+        </animateMotion>
+      </circle>
+      <path id="orbit1" d="M 200 60 A 140 140 0 1 1 199.999 60" fill="none"/>
+
+      <circle r="3.5" fill="rgba(201,168,76,0.7)">
+        <animateMotion dur="4s" repeatCount="indefinite">
+          <mpath href="#orbit2"/>
+        </animateMotion>
+      </circle>
+      <path id="orbit2" d="M 200 100 A 100 100 0 1 0 199.999 100" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="hero-stat-strip">
+    <div class="hero-stat">
+      <span class="stat-num">14,000+</span>
+      <span class="stat-label">Patients Treated</span>
+    </div>
+    <div class="hero-stat">
+      <span class="stat-num">48</span>
+      <span class="stat-label">Licensed Physicians</span>
+    </div>
+    <div class="hero-stat">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">FDA-Reg. Pharmacies</span>
+    </div>
+    <div class="hero-stat">
+      <span class="stat-num">72hr</span>
+      <span class="stat-label">Avg. Rx Turnaround</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Physician Prescribed <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Licensed Compounding Pharmacies <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">PCAB Accredited <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Evidence-Based Protocols <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Telehealth Consultations <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Discreet Delivery <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Physician Prescribed <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Licensed Compounding Pharmacies <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">PCAB Accredited <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Evidence-Based Protocols <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Telehealth Consultations <span class="marquee-dot">◆</span></span>
+    <span class="marquee-item">Discreet Delivery <span class="marquee-dot">◆</span></span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="process-section">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">The Process</div>
+      <h2 class="section-title">From consult to<br><em>doorstep</em> in days.</h2>
+    </div>
+    <p class="section-desc">Our streamlined telemedicine process makes premium peptide therapy accessible without sacrificing rigor or safety.</p>
+  </div>
+
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+      </svg>
+      <h3 class="step-title">Medical Assessment</h3>
+      <p class="step-text">Complete a comprehensive health questionnaire reviewed by a board-certified physician in your state.</p>
+      <div class="step-arrow"></div>
+    </div>
+
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+      </svg>
+      <h3 class="step-title">Prescription Issued</h3>
+      <p class="step-text">Your physician writes a legal prescription sent directly to a PCAB-accredited compounding pharmacy.</p>
+      <div class="step-arrow"></div>
+    </div>
+
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
+      </svg>
+      <h3 class="step-title">Compounded & Delivered</h3>
+      <p class="step-text">Your custom compounded therapy is shipped cold-chain to your door within 3–5 business days.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PEPTIDES -->
+<section class="peptides-section">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Therapies</div>
+      <h2 class="section-title">Our peptide<br><em>formulary</em></h2>
+    </div>
+    <p class="section-desc">All therapies require physician evaluation. Not all therapies are available in all states.</p>
+  </div>
+
+  <div class="peptides-grid">
+    <div class="peptide-card">
+      <span class="peptide-tag">Metabolic</span>
+      <h3 class="peptide-name">Semaglutide</h3>
+      <p class="peptide-formula">GLP-1 Receptor Agonist</p>
+      <p class="peptide-desc">A glucagon-like peptide that regulates appetite and insulin secretion, offering clinically proven weight management support.</p>
+      <ul class="peptide-benefits">
+        <li>Weight management</li>
+        <li>Metabolic regulation</li>
+        <li>Cardiovascular markers</li>
+      </ul>
+      <a href="#" class="peptide-link">Learn More →</a>
+    </div>
+
+    <div class="peptide-card">
+      <span class="peptide-tag">Longevity</span>
+      <h3 class="peptide-name">BPC-157</h3>
+      <p class="peptide-formula">Body Protection Compound</p>
+      <p class="peptide-desc">A naturally occurring peptide fragment derived from gastric juice that supports tissue regeneration and recovery.</p>
+      <ul class="peptide-benefits">
+        <li>Tissue & tendon repair</li>
+        <li>Gut health support</li>
+        <li>Anti-inflammatory</li>
+      </ul>
+      <a href="#" class="peptide-link">Learn More →</a>
+    </div>
+
+    <div class="peptide-card">
+      <span class="peptide-tag">Vitality</span>
+      <h3 class="peptide-name">Sermorelin</h3>
+      <p class="peptide-formula">GHRH Analogue</p>
+      <p class="peptide-desc">A growth hormone releasing hormone analogue that stimulates the pituitary to produce natural growth hormone.</p>
+      <ul class="peptide-benefits">
+        <li>HGH stimulation</li>
+        <li>Sleep quality</li>
+        <li>Lean muscle composition</li>
+      </ul>
+      <a href="#" class="peptide-link">Learn More →</a>
+    </div>
+
+    <div class="peptide-card">
+      <span class="peptide-tag">Cognitive</span>
+      <h3 class="peptide-name">Semax</h3>
+      <p class="peptide-formula">ACTH Analogue</p>
+      <p class="peptide-desc">A synthetic peptide that modulates brain BDNF and dopamine to support cognitive performance and neuroplasticity.</p>
+      <ul class="peptide-benefits">
+        <li>Mental clarity & focus</li>
+        <li>Neuroprotection</li>
+        <li>Stress resilience</li>
+      </ul>
+      <a href="#" class="peptide-link">Learn More →</a>
+    </div>
+
+    <div class="peptide-card">
+      <span class="peptide-tag">Immune</span>
+      <h3 class="peptide-name">Thymosin α1</h3>
+      <p class="peptide-formula">Thymic Peptide</p>
+      <p class="peptide-desc">An endogenous thymic peptide that enhances immune surveillance and modulates inflammatory response pathways.</p>
+      <ul class="peptide-benefits">
+        <li>Immune modulation</li>
+        <li>Antiviral activity</li>
+        <li>Inflammatory balance</li>
+      </ul>
+      <a href="#" class="peptide-link">Learn More →</a>
+    </div>
+
+    <div class="peptide-card">
+      <span class="peptide-tag">Recovery</span>
+      <h3 class="peptide-name">TB-500</h3>
+      <p class="peptide-formula">Thymosin Beta-4</p>
+      <p class="peptide-desc">A synthetic analogue of thymosin beta-4 promoting angiogenesis, wound healing, and muscle fiber recovery.</p>
+      <ul class="peptide-benefits">
+        <li>Accelerated healing</li>
+        <li>Inflammation reduction</li>
+        <li>Athletic recovery</li>
+      </ul>
+      <a href="#" class="peptide-link">Learn More →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust-section">
+  <div class="trust-grid">
+    <div class="trust-content">
+      <div class="section-eyebrow">Our Standards</div>
+      <h2 class="section-title">Compliance isn't<br>a feature.<br><em>It's the foundation.</em></h2>
+      <p class="section-desc">Every prescription is issued by a licensed physician in your state. Every compound is prepared at an FDA-registered, PCAB-accredited pharmacy. We hold ourselves to the highest standard of regulatory and clinical compliance.</p>
+      <div class="trust-badges">
+        <div class="trust-badge">
+          <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+          <span class="badge-text">Licensed Physicians</span>
+        </div>
+        <div class="trust-badge">
+          <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.562.562 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
+          <span class="badge-text">PCAB Accredited</span>
+        </div>
+        <div class="trust-badge">
+          <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+          <span class="badge-text">FDA-Reg. Pharmacies</span>
+        </div>
+        <div class="trust-badge">
+          <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+          <span class="badge-text">HIPAA Compliant</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust-visual">
+      <div class="trust-circle"></div>
+      <div class="trust-circle"></div>
+      <div class="trust-circle"></div>
+      <div class="trust-center">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-section">
+  <div class="testimonial-label">
+    <div class="section-eyebrow">Patient Outcomes</div>
+  </div>
+  <div>
+    <blockquote class="testimonial-quote">
+      After three months on a Sermorelin protocol, my body composition, sleep, and energy are the best they've been since my thirties. The physician was attentive, the process was seamless, and the results speak for themselves.
+    </blockquote>
+    <div class="testimonial-author">
+      <div class="author-avatar">M</div>
+      <div>
+        <div class="author-name">Marcus R.</div>
+        <div class="author-title">Patient since 2023 · Sermorelin / BPC-157 Protocol</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2 class="cta-title">Your biology,<br><em>precisely optimized.</em></h2>
+  <p class="cta-sub">Complete a free medical assessment. No obligation. Results in 48 hours.</p>
+  <div class="cta-buttons">
+    <button class="btn-primary">Start Free Assessment</button>
+  </div>
+  <p class="cta-disclaimer">Prescription required. Available in 38 states. Medical review required prior to dispensing.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">TryPeps</div>
+  <ul class="footer-links">
+    <li><a href="#">Privacy Policy</a></li>
+    <li><a href="#">Terms of Service</a></li>
+    <li><a href="#">Medical Disclaimer</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 TryPeps, Inc. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
